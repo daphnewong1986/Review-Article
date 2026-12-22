@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>年度寫作回顧</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入 html2canvas 用於匯出 JPG 圖片 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" crossorigin="anonymous"></script>
+  <!-- 載入適合中文閱讀的 Google Fonts (Noto Sans TC & Noto Serif TC) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Noto+Serif+TC:wght@600;700&amp;display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --font-sans: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Noto Serif TC', Georgia, serif;
+    }
+
+    /* 預設：米白 (Cream / Warm Paper) */
+    body[data-theme="cream"] {
+      --bg-page: #f7f3eb;
+      --bg-card: #ffffff;
+      --bg-card-hover: #fffdfa;
+      --bg-modal: #ffffff;
+      --bg-input: #fbf9f5;
+      --text-primary: #2d2a26;
+      --text-secondary: #5c564e;
+      --text-muted: #968e82;
+      --border-color: #e6dfd3;
+      --border-dashed: #c7bba6;
+      --accent-bg: #2d2a26;
+      --accent-text: #f7f3eb;
+      --link-bg: #f1ebe0;
+      --link-text: #453f37;
+      --link-hover: #e5dccd;
+      --action-bg: #ddd2c0;
+      --action-text: #2d2a26;
+      --action-hover: #cfc1ab;
+      --card-shadow: 0 4px 20px rgba(45, 42, 38, 0.05);
+      --card-shadow-hover: 0 10px 28px rgba(45, 42, 38, 0.09);
+      --danger-text: #b91c1c;
+      --danger-bg: #fee2e2;
+      --text-subtitle: #80786c;
+    }
+
+    /* 黑色 (Dark Mode) */
+    body[data-theme="dark"] {
+      --bg-page: #18181b;
+      --bg-card: #27272a;
+      --bg-card-hover: #2e2e33;
+      --bg-modal: #27272a;
+      --bg-input: #18181b;
+      --text-primary: #f4f4f5;
+      --text-secondary: #d4d4d8;
+      --text-muted: #a1a1aa;
+      --border-color: #3f3f46;
+      --border-dashed: #52525b;
+      --accent-bg: #f4f4f5;
+      --accent-text: #18181b;
+      --link-bg: #3f3f46;
+      --link-text: #f4f4f5;
+      --link-hover: #52525b;
+      --action-bg: #52525b;
+      --action-text: #ffffff;
+      --action-hover: #63636e;
+      --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+      --card-shadow-hover: 0 10px 30px rgba(0, 0, 0, 0.55);
+      --danger-text: #fca5a5;
+      --danger-bg: rgba(185, 28, 28, 0.25);
+      --text-subtitle: #9ca3af;
+    }
+
+    /* 淺灰綠 (Sage Gray-Green) */
+    body[data-theme="sage"] {
+      --bg-page: #e8ede9;
+      --bg-card: #f6f8f6;
+      --bg-card-hover: #ffffff;
+      --bg-modal: #f6f8f6;
+      --bg-input: #ffffff;
+      --text-primary: #263129;
+      --text-secondary: #435247;
+      --text-muted: #728276;
+      --border-color: #d3ddd5;
+      --border-dashed: #a7b8ab;
+      --accent-bg: #263129;
+      --accent-text: #f6f8f6;
+      --link-bg: #dfe7e1;
+      --link-text: #2e3b31;
+      --link-hover: #cfdbd2;
+      --action-bg: #c3d3c6;
+      --action-text: #1f2b22;
+      --action-hover: #b2c6b6;
+      --card-shadow: 0 4px 18px rgba(38, 49, 41, 0.06);
+      --card-shadow-hover: 0 10px 26px rgba(38, 49, 41, 0.11);
+      --danger-text: #b91c1c;
+      --danger-bg: #fee2e2;
+      --text-subtitle: #647568;
+    }
+
+    /* 淺灰藍 (Slate Gray-Blue) */
+    body[data-theme="slate"] {
+      --bg-page: #e8edf2;
+      --bg-card: #f6f8fa;
+      --bg-card-hover: #ffffff;
+      --bg-modal: #f6f8fa;
+      --bg-input: #ffffff;
+      --text-primary: #242f3b;
+      --text-secondary: #404f5e;
+      --text-muted: #6f7f90;
+      --border-color: #d1dbe5;
+      --border-dashed: #a3b3c4;
+      --accent-bg: #242f3b;
+      --accent-text: #f6f8fa;
+      --link-bg: #dde5ed;
+      --link-text: #2b3847;
+      --link-hover: #cdd8e3;
+      --action-bg: #c0cfdd;
+      --action-text: #1d2833;
+      --action-hover: #afc2d3;
+      --card-shadow: 0 4px 18px rgba(36, 47, 59, 0.06);
+      --card-shadow-hover: 0 10px 26px rgba(36, 47, 59, 0.11);
+      --danger-text: #b91c1c;
+      --danger-bg: #fee2e2;
+      --text-subtitle: #627385;
+    }
+
+    /* 內文 4 行截斷樣式 */
+    .line-clamp-4 {
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      transition: background-color 0.35s ease, color 0.35s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-serif-tc {
+      font-family: var(--font-serif);
+    }
+
+    .theme-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      box-shadow: var(--card-shadow);
+      transition: background-color 0.3s ease, border-color 0.3s ease,
+                  box-shadow 0.3s ease, transform 0.25s ease;
+    }
+
+    .theme-card:hover {
+      background-color: var(--bg-card-hover);
+      box-shadow: var(--card-shadow-hover);
+      transform: translateY(-2px);
+    }
+
+    .add-card {
+      border: 2px dashed var(--border-dashed);
+      border-radius: 20px;
+      color: var(--text-secondary);
+      transition: border-color 0.3s ease, color 0.3s ease,
+                  background-color 0.3s ease, transform 0.25s ease;
+    }
+
+    .add-card:hover {
+      border-color: var(--text-primary);
+      color: var(--text-primary);
+      background-color: var(--bg-card);
+      transform: translateY(-2px);
+    }
+
+    .theme-link-btn {
+      background-color: var(--action-bg);
+      color: var(--action-text);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .theme-link-btn:hover {
+      background-color: var(--action-hover);
+    }
+
+    .theme-modal {
+      background-color: var(--bg-modal);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      border-radius: 20px;
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .theme-input {
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      transition: border-color 0.2s ease, background-color 0.3s ease;
+    }
+
+    .theme-input:focus {
+      outline: none;
+      border-color: var(--text-secondary);
+    }
+
+    .theme-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .theme-btn-primary {
+      background-color: var(--accent-bg);
+      color: var(--accent-text);
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+
+    .theme-btn-primary:hover:not(:disabled) {
+      opacity: 0.9;
+    }
+
+    .theme-btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .theme-btn-danger {
+      color: var(--danger-text);
+      background-color: transparent;
+      transition: background-color 0.2s ease;
+    }
+
+    .theme-btn-danger:hover {
+      background-color: var(--danger-bg);
+    }
+
+    .theme-pill {
+      transition: all 0.25s ease;
+    }
+    .theme-pill.active {
+      box-shadow: 0 0 0 2px var(--text-primary);
+    }
+
+    .editable-header {
+      border-radius: 8px;
+      transition: background-color 0.2s ease;
+    }
+    .editable-header:hover {
+      background-color: rgba(128, 128, 128, 0.08);
+    }
+    .editable-header:focus {
+      outline: none;
+      background-color: rgba(128, 128, 128, 0.12);
+    }
+
+    /* 獨立的標題區塊 CSS（直條書脊風：左粗色條＋雙層大標，匯出與網頁 100% 一致） */
+    .title-block {
+      position: relative;
+      display: flex;
+      align-items: stretch;
+      gap: 20px;
+      width: 100%;
+      padding: 6px 0;
+      margin-bottom: 36px;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+    }
+
+    .title-block-bar {
+      width: 6px;
+      border-radius: 9999px;
+      background-color: var(--accent-bg);
+      flex-shrink: 0;
+    }
+
+    .title-block-content {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    @media (min-width: 640px) {
+      .title-block {
+        gap: 26px;
+        margin-bottom: 44px;
+      }
+
+      .title-block-bar {
+        width: 8px;
+      }
+    }
+  </style>
+</head>
+
+<body data-theme="cream" class="min-h-screen flex flex-col">
+
+  <!-- 固定於最上方的工具列：背景切換與匯出圖片按鈕 -->
+  <nav class="fixed top-0 left-0 right-0 z-40 backdrop-blur-md border-b" style="background-color: color-mix(in srgb, var(--bg-page) 88%, transparent); border-color: var(--border-color); transition: background-color 0.35s ease, border-color 0.35s ease;">
+    <div class="w-full max-w-6xl mx-auto px-5 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- 背景主題切換 -->
+      <div class="flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-full border" style="background-color: var(--bg-card); border-color: var(--border-color); transition: background-color 0.3s ease, border-color 0.3s ease;" role="group" aria-label="背景主題切換">
+        <span class="text-xs font-medium mr-0.5" style="color: var(--text-muted);">背景</span>
+        <button type="button" data-theme-btn="dark" onclick="setTheme('dark')" class="theme-pill flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium" style="background-color: #18181b; color: #f4f4f5;" title="切換為黑色主題">
+          <span class="w-2.5 h-2.5 rounded-full bg-zinc-700 border border-zinc-500"></span>
+          黑色
+        </button>
+        <button type="button" data-theme-btn="cream" onclick="setTheme('cream')" class="theme-pill flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium active" style="background-color: #f7f3eb; color: #2d2a26; border: 1px solid #dfd7c8;" title="切換為米白主題">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#e8dfce] border border-[#c9bda7]"></span>
+          米白
+        </button>
+        <button type="button" data-theme-btn="sage" onclick="setTheme('sage')" class="theme-pill flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium" style="background-color: #e8ede9; color: #263129; border: 1px solid #c9d6cb;" title="切換為淺灰綠主題">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#b8c9bc] border border-[#96ab9b]"></span>
+          淺灰綠
+        </button>
+        <button type="button" data-theme-btn="slate" onclick="setTheme('slate')" class="theme-pill flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium" style="background-color: #e8edf2; color: #242f3b; border: 1px solid #c7d4e0;" title="切換為淺灰藍主題">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#b4c4d4] border border-[#91a5b8]"></span>
+          淺灰藍
+        </button>
+      </div>
+
+      <!-- 匯出圖片按鈕 -->
+      <button
+        type="button"
+        id="exportBtn"
+        onclick="exportToJpg()"
+        class="theme-btn-primary inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-medium shadow-sm cursor-pointer"
+        title="匯出適合 Plurk 閱讀的 2 欄高畫質 JPG 圖片"
+      >
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+        </svg>
+        <span id="exportBtnText">匯出圖片 (JPG)</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- 頂部刊頭區（獨立 block 區塊：直條書脊風） -->
+  <header class="w-full max-w-6xl mx-auto px-5 sm:px-8 pt-24 sm:pt-28">
+    <div class="title-block">
+      <!-- 左側直向粗色條 -->
+      <div class="title-block-bar" aria-hidden="true"></div>
+
+      <!-- 右側雙層大標：主標題與年份篇數 -->
+      <div class="title-block-content">
+        <div class="group/title inline-flex items-center gap-2 min-w-0">
+          <h1
+            id="siteTitle"
+            contenteditable="true"
+            spellcheck="false"
+            title="點擊即可修改標題"
+            class="editable-header font-serif-tc text-3xl sm:text-5xl font-bold tracking-wider leading-[1.15] px-1 -ml-1 break-words"
+          >年度寫作回顧</h1>
+          <span class="opacity-0 group-hover/title:opacity-100 transition-opacity p-1 rounded-lg shrink-0 pointer-events-none" style="color: var(--text-muted);" aria-hidden="true">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"></path>
+            </svg>
+          </span>
+        </div>
+
+        <div class="flex items-center text-sm sm:text-base font-medium tracking-wide leading-none pl-1" style="color: var(--text-subtitle);">
+          <span class="group/year inline-flex items-center">
+            <span
+              id="siteYear"
+              contenteditable="true"
+              spellcheck="false"
+              title="點擊即可修改年份"
+              class="editable-header font-medium px-0.5 -ml-0.5"
+            >2026</span>
+            <span class="opacity-0 group-hover/year:opacity-100 transition-opacity ml-0.5 rounded-lg shrink-0 pointer-events-none" style="color: var(--text-muted);" aria-hidden="true">
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"></path>
+              </svg>
+            </span>
+          </span>
+          <span id="headerCount" class="ml-1.5 font-medium">收錄 6 篇作品</span>
+          <span id="saveStatus" class="text-xs font-normal ml-3 transition-opacity duration-300 opacity-0" style="color: var(--text-muted);">已儲存</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主要內容區：作品方格列表 -->
+  <main class="w-full max-w-6xl mx-auto px-5 sm:px-8 flex-1 pb-16">
+    <div id="cardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7"></div>
+  </main>
+
+  <!-- 編輯 / 新增內容的彈出式視窗 (Modal) -->
+  <div id="editorModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/50 backdrop-blur-sm" aria-modal="true" role="dialog">
+    <div class="theme-modal w-full max-w-xl p-6 sm:p-8 shadow-2xl transform transition-all">
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="font-serif-tc text-xl font-bold tracking-wide">編輯作品內容</h2>
+        <button type="button" onclick="closeModal()" class="p-2 rounded-full hover:bg-black/5 transition-colors" style="color: var(--text-secondary);" aria-label="關閉視窗">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <form id="editorForm" onsubmit="handleSave(event)" class="space-y-5">
+        <!-- 標題 -->
+        <div>
+          <label for="cardTitleInput" class="block text-sm font-medium mb-1.5" style="color: var(--text-secondary);">標題</label>
+          <input type="text" id="cardTitleInput" placeholder="例如：一月・冬日練習" class="theme-input w-full px-4 py-2.5 rounded-xl text-sm">
+        </div>
+
+        <!-- 內文（含字數統計與超過 200 字提示） -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="cardContentInput" class="text-sm font-medium" style="color: var(--text-secondary);">內文</label>
+            <span id="charCountDisplay" class="text-xs" style="color: var(--text-muted);">0 字</span>
+          </div>
+          <textarea id="cardContentInput" rows="6" placeholder="在這裡寫下您的文字片段、創作感想或作品節錄..." class="theme-input w-full px-4 py-3 rounded-xl text-sm leading-relaxed resize-y"></textarea>
+          <p class="mt-1.5 text-xs" style="color: var(--text-muted);">
+            提示：卡片預覽面與匯出圖片最多顯示 4 行內文，超過部分會自動以「...」省略；編輯視窗內可保留完整文字。
+          </p>
+        </div>
+
+        <!-- 創作資訊（取代原本的連結） -->
+        <div>
+          <label for="cardMetaInput" class="block text-sm font-medium mb-1.5" style="color: var(--text-secondary);">
+            創作資訊 <span class="text-xs font-normal" style="color: var(--text-muted);">（選填，如月份、狀態或篇幅）</span>
+          </label>
+          <input type="text" id="cardMetaInput" placeholder="例如：2026.01 · 已完結 或 3,000 字" class="theme-input w-full px-4 py-2.5 rounded-xl text-sm">
+        </div>
+
+        <!-- 標籤（選填，最多 3 個） -->
+        <div>
+          <label for="cardTagsInput" class="block text-sm font-medium mb-1.5" style="color: var(--text-secondary);">
+            標籤 <span class="text-xs font-normal" style="color: var(--text-muted);">（選填，用空白或逗號分隔，最多 3 個）</span>
+          </label>
+          <input type="text" id="cardTagsInput" placeholder="例如：短篇 奇幻 完結" class="theme-input w-full px-4 py-2.5 rounded-xl text-sm">
+        </div>
+
+        <!-- 底部按鈕列 -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t" style="border-color: var(--border-color);">
+          <button type="button" onclick="handleDelete()" class="theme-btn-danger px-3.5 py-2 rounded-xl text-sm font-medium">
+            刪除此格
+          </button>
+
+          <div class="flex items-center gap-2.5">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-sm font-medium border hover:opacity-80 transition-opacity" style="border-color: var(--border-color); color: var(--text-secondary);">
+              取消
+            </button>
+            <button type="submit" class="theme-btn-primary px-6 py-2 rounded-xl text-sm font-medium">
+              儲存
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 輕量提示訊息 Toast（取代 alert） -->
+  <div id="toastBox" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full text-sm font-medium shadow-lg pointer-events-none opacity-0 transition-opacity duration-300" style="background-color: var(--accent-bg); color: var(--accent-text);"></div>
+
+  <script>
+    // 常數設定
+    const STORAGE_KEY = 'annual_writing_review_v2';
+
+    // 匯出圖片專用的主題色表
+    const THEME_PALETTES = {
+      cream: {
+        bgPage: '#f7f3eb',
+        bgCard: '#ffffff',
+        accentBg: '#2d2a26',
+        accentText: '#f7f3eb',
+        textPrimary: '#2d2a26',
+        textSecondary: '#5c564e',
+        textSubtitle: '#80786c',
+        textMuted: '#968e82',
+        watermark: 'rgba(45, 42, 38, 0.13)',
+        border: '#e6dfd3',
+        borderDashed: '#a69882',
+        badgeBg: '#f1ebe0',
+        badgeText: '#453f37'
+      },
+      dark: {
+        bgPage: '#18181b',
+        bgCard: '#27272a',
+        accentBg: '#f4f4f5',
+        accentText: '#18181b',
+        textPrimary: '#f4f4f5',
+        textSecondary: '#d4d4d8',
+        textSubtitle: '#9ca3af',
+        textMuted: '#a1a1aa',
+        watermark: 'rgba(244, 244, 245, 0.14)',
+        border: '#3f3f46',
+        borderDashed: '#71717a',
+        badgeBg: '#3f3f46',
+        badgeText: '#f4f4f5'
+      },
+      sage: {
+        bgPage: '#e8ede9',
+        bgCard: '#f6f8f6',
+        accentBg: '#263129',
+        accentText: '#f6f8f6',
+        textPrimary: '#263129',
+        textSecondary: '#435247',
+        textSubtitle: '#647568',
+        textMuted: '#728276',
+        watermark: 'rgba(38, 49, 41, 0.14)',
+        border: '#d3ddd5',
+        borderDashed: '#819787',
+        badgeBg: '#dfe7e1',
+        badgeText: '#2e3b31'
+      },
+      slate: {
+        bgPage: '#e8edf2',
+        bgCard: '#f6f8fa',
+        accentBg: '#242f3b',
+        accentText: '#f6f8fa',
+        textPrimary: '#242f3b',
+        textSecondary: '#404f5e',
+        textSubtitle: '#627385',
+        textMuted: '#6f7f90',
+        watermark: 'rgba(36, 47, 59, 0.14)',
+        border: '#d1dbe5',
+        borderDashed: '#7d92a7',
+        badgeBg: '#dde5ed',
+        badgeText: '#2b3847'
+      }
+    };
+
+    // 預設 6 個範例格子
+    const DEFAULT_CARDS = [
+      {
+        id: 'card-1',
+        title: '一月・冬日練習',
+        content: '今年寫下的第一篇短篇，試著用更克制的句式去描寫雪停之後的街道。文字像是哈在窗玻璃上的白霧，短暫卻留下了掌心的溫度。點擊這個格子即可修改成您的作品回顧。',
+        meta: '2026.01 · 已完結',
+        tags: ['短篇', '現代']
+      },
+      {
+        id: 'card-2',
+        title: '三月・雨聲與舊信',
+        content: '梅雨季提前到來，整理抽屜時翻出幾年前未完成的設定集。原本想寫一個關於時間旅行者的悲劇，今年重新讀過後，決定替他們留下一盞還亮著的走廊燈。',
+        meta: '2026.03 · 改寫中',
+        tags: ['科幻', '改寫']
+      },
+      {
+        id: 'card-3',
+        title: '五月・長篇連載中',
+        content: '這是我寫過最長的章節，也是第一次嘗試多視角切換。當文字超過四行的時候，卡片預覽會自動幫您節錄重點，並在結尾優雅地加上刪節號。您可以試著在這裡貼上一整段小說節錄，看看自動截斷的效果。',
+        meta: '2026.05 · 連載中',
+        tags: ['長篇', '連載中']
+      },
+      {
+        id: 'card-4',
+        title: '七月・仲夏夜的怪談',
+        content: '參加了線上同人接龍活動，在二十四小時內趕出了三千字的夏日怪談。雖然過程手忙腳亂，但看到讀者留言說「背脊發涼又很感動」，一切都值得了。',
+        meta: '3,000 字',
+        tags: ['怪談', '接龍']
+      },
+      {
+        id: 'card-5',
+        title: '九月・日常碎片',
+        content: '秋天的傍晚特別適合散步與構思對白。把通勤時聽到的有趣對話記在手機備忘錄裡，累積到月底竟然也拼湊出了一篇溫馨的治癒系小品。',
+        meta: '2026.09',
+        tags: ['日常', '治癒']
+      },
+      {
+        id: 'card-6',
+        title: '十二月・寫給明年的自己',
+        content: '謝謝今年沒有放棄鍵盤與筆尖的自己。無論字數多寡、有沒有完稿，每一段誠實寫下的文字，都是這一年最珍貴的印記。期待明年繼續寫下去！',
+        meta: '年末雜記',
+        tags: ['雜談']
+      }
+    ];
+
+    // 應用程式狀態
+    let state = {
+      theme: 'cream',
+      siteTitle: '年度寫作回顧',
+      siteSubtitle: '記錄這一年寫下的文字與故事',
+      siteYear: '2026',
+      footerLeft: '年度寫作回顧',
+      footerRight: '2026 · WRITING ARCHIVE',
+      cards: []
+    };
+
+    let editingCardId = null;
+    let saveToastTimer = null;
+    let toastTimer = null;
+
+    // 顯示通知訊息
+    function showToast(message) {
+      const box = document.getElementById('toastBox');
+      if (!box) return;
+      box.textContent = message;
+      box.classList.remove('opacity-0');
+      box.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.remove('opacity-100');
+        box.classList.add('opacity-0');
+      }, 2400);
+    }
+
+    // 載入 localStorage 資料
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.theme = parsed.theme || 'cream';
+          state.siteTitle = typeof parsed.siteTitle === 'string' ? parsed.siteTitle : state.siteTitle;
+          state.siteSubtitle = typeof parsed.siteSubtitle === 'string' ? parsed.siteSubtitle : state.siteSubtitle;
+          state.siteYear = typeof parsed.siteYear === 'string' ? parsed.siteYear : state.siteYear;
+          state.footerLeft = typeof parsed.footerLeft === 'string' ? parsed.footerLeft : state.footerLeft;
+          state.footerRight = typeof parsed.footerRight === 'string' ? parsed.footerRight : state.footerRight;
+          state.cards = Array.isArray(parsed.cards) ? parsed.cards : [...DEFAULT_CARDS];
+        } else {
+          state.cards = JSON.parse(JSON.stringify(DEFAULT_CARDS));
+        }
+      } catch (err) {
+        console.error('讀取儲存資料失敗：', err);
+        state.cards = JSON.parse(JSON.stringify(DEFAULT_CARDS));
+      }
+    }
+
+    // 儲存狀態至 localStorage
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        showSaveToast();
+      } catch (err) {
+        console.error('儲存資料失敗：', err);
+      }
+    }
+
+    function showSaveToast() {
+      const el = document.getElementById('saveStatus');
+      if (!el) return;
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+      clearTimeout(saveToastTimer);
+      saveToastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+      }, 1500);
+    }
+
+    // 切換背景主題
+    function setTheme(themeName) {
+      const normalized = themeName === 'gray' ? 'sage' : (THEME_PALETTES[themeName] ? themeName : 'cream');
+      state.theme = normalized;
+      document.body.setAttribute('data-theme', normalized);
+      document.querySelectorAll('[data-theme-btn]').forEach((btn) => {
+        if (btn.getAttribute('data-theme-btn') === normalized) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+      saveState();
+    }
+
+    // 跳脫 HTML 字元
+    function escapeHtml(str) {
+      if (!str) return '';
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // 解析標籤（支援陣列或空白/逗號分隔字串，最多保留 3 個）
+    function parseTags(raw) {
+      if (!raw) return [];
+      const arr = Array.isArray(raw) ? raw : String(raw).split(/[\s,，、]+/);
+      return arr
+        .map((t) => String(t).replace(/^#+/, '').trim())
+        .filter((t) => t.length > 0)
+        .slice(0, 3);
+    }
+
+    // 渲染作品方格與「+ 新增格子」按鈕
+    function renderGrid() {
+      const container = document.getElementById('cardsGrid');
+      const countEl = document.getElementById('headerCount');
+      if (countEl) {
+        countEl.textContent = `收錄 ${state.cards.length} 篇作品`;
+      }
+      if (!container) return;
+
+      const cardsHtml = state.cards.map((card, index) => {
+        const rawContent = card.content || '';
+        const metaText = (card.meta || '').trim();
+        const numLabel = String(index + 1).padStart(2, '0');
+        const titleText = card.title ? escapeHtml(card.title) : `作品 ${numLabel}`;
+        const tags = parseTags(card.tags);
+        const tagsHtml = tags.length > 0
+          ? `<div class="flex flex-wrap items-center justify-end gap-2.5">
+              ${tags.map((tag) => `<span class="text-xs font-medium tracking-wide whitespace-nowrap" style="color: var(--text-secondary);">#${escapeHtml(tag)}</span>`).join('')}
+            </div>`
+          : '';
+
+        return `
+          <article
+            onclick="openEditor('${card.id}')"
+            class="theme-card flex flex-col justify-between p-6 sm:p-7 min-h-[260px] cursor-pointer group"
+          >
+            <div>
+              <div class="flex items-start justify-between gap-3 mb-3.5">
+                <h3 class="font-serif-tc text-lg sm:text-xl font-bold leading-snug tracking-wide break-words">
+                  ${titleText}
+                </h3>
+                <span class="font-serif-tc text-base font-bold shrink-0 leading-tight" style="color: var(--border-color);">${numLabel}</span>
+              </div>
+
+              <p
+                class="line-clamp-4 text-sm sm:text-[15px] leading-[1.85] whitespace-pre-wrap break-words"
+                style="color: ${rawContent ? 'var(--text-secondary)' : 'var(--text-muted)'};"
+              >${rawContent ? escapeHtml(rawContent) : '點擊此處填寫您的文字內容...'}</p>
+            </div>
+
+            <div class="mt-6 pt-4 flex items-center justify-between gap-2.5 border-t" style="border-color: var(--border-color);">
+              <span class="text-xs tracking-wide truncate" style="color: var(--text-muted);">
+                ${metaText ? escapeHtml(metaText) : '點擊編輯'}
+              </span>
+              ${tagsHtml}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      const addCardHtml = `
+        <button
+          type="button"
+          onclick="addNewCard()"
+          class="add-card flex flex-col items-center justify-center gap-2.5 p-6 min-h-[260px] cursor-pointer"
+          aria-label="新增格子"
+        >
+          <span class="w-12 h-12 rounded-full flex items-center justify-center border border-current opacity-80">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+            </svg>
+          </span>
+          <span class="text-sm font-medium tracking-wide">+ 新增格子</span>
+        </button>
+      `;
+
+      container.innerHTML = cardsHtml + addCardHtml;
+    }
+
+    // 新增空白格子
+    function addNewCard() {
+      const newCard = {
+        id: 'card-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        title: '',
+        content: '',
+        meta: '',
+        tags: []
+      };
+      state.cards.push(newCard);
+      saveState();
+      renderGrid();
+      openEditor(newCard.id);
+    }
+
+    // 開啟編輯 Modal
+    function openEditor(cardId) {
+      const card = state.cards.find((c) => c.id === cardId);
+      if (!card) return;
+      editingCardId = cardId;
+
+      document.getElementById('cardTitleInput').value = card.title || '';
+      document.getElementById('cardContentInput').value = card.content || '';
+      document.getElementById('cardMetaInput').value = card.meta || '';
+      document.getElementById('cardTagsInput').value = parseTags(card.tags).join(' ');
+      updateCharCount();
+
+      const modal = document.getElementById('editorModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+
+      setTimeout(() => {
+        document.getElementById('cardContentInput').focus();
+      }, 50);
+    }
+
+    // 關閉編輯 Modal
+    function closeModal() {
+      const modal = document.getElementById('editorModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+      editingCardId = null;
+    }
+
+    // 即時更新字數統計
+    function updateCharCount() {
+      const textarea = document.getElementById('cardContentInput');
+      const countDisplay = document.getElementById('charCountDisplay');
+      const len = textarea.value.length;
+
+      countDisplay.textContent = `${len} 字`;
+      countDisplay.style.color = 'var(--text-muted)';
+    }
+
+    // 儲存編輯結果
+    function handleSave(event) {
+      event.preventDefault();
+      if (!editingCardId) return;
+
+      const idx = state.cards.findIndex((c) => c.id === editingCardId);
+      if (idx === -1) return;
+
+      state.cards[idx].title = document.getElementById('cardTitleInput').value.trim();
+      state.cards[idx].content = document.getElementById('cardContentInput').value;
+      state.cards[idx].meta = document.getElementById('cardMetaInput').value.trim();
+      const rawTags = document.getElementById('cardTagsInput').value;
+      const parsedTags = parseTags(rawTags);
+      state.cards[idx].tags = parsedTags;
+
+      // 若使用者輸入超過 3 個標籤，給予輕量提示
+      const totalInputTags = rawTags
+        .split(/[\s,，、]+/)
+        .map((t) => t.replace(/^#+/, '').trim())
+        .filter((t) => t.length > 0).length;
+      if (totalInputTags > 3) {
+        showToast('標籤最多支援 3 個，已自動保留前 3 個。');
+      }
+
+      saveState();
+      renderGrid();
+      closeModal();
+    }
+
+    // 刪除格子
+    function handleDelete() {
+      if (!editingCardId) return;
+      state.cards = state.cards.filter((c) => c.id !== editingCardId);
+      saveState();
+      renderGrid();
+      closeModal();
+    }
+
+    // 匯出為適合 Plurk（噗浪）閱讀的 2 欄高畫質 JPG 圖片
+    async function exportToJpg() {
+      if (typeof html2canvas === 'undefined') {
+        showToast('圖片匯出元件尚未載入完成，請稍候再試。');
+        return;
+      }
+
+      const btn = document.getElementById('exportBtn');
+      const btnText = document.getElementById('exportBtnText');
+      const originalText = btnText.textContent;
+
+      btn.disabled = true;
+      btnText.textContent = '圖片產生中...';
+
+      const palette = THEME_PALETTES[state.theme] || THEME_PALETTES.cream;
+
+      // 建立專為 Plurk 優化的隱藏匯出容器（固定 1200px 寬、2 欄排版、放大字體）
+      const exportWrapper = document.createElement('div');
+      exportWrapper.style.cssText = `
+        position: fixed;
+        left: -99999px;
+        top: 0;
+        width: 1200px;
+        background-color: ${palette.bgPage};
+        color: ${palette.textPrimary};
+        font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+        padding: 64px 60px;
+        box-sizing: border-box;
+      `;
+
+      const cardsMarkup = state.cards.map((card, index) => {
+        const numLabel = String(index + 1).padStart(2, '0');
+        const rawContent = card.content || '';
+        const metaText = (card.meta || '').trim();
+        const tags = parseTags(card.tags);
+        const exportTagsMarkup = tags.length > 0
+          ? `<div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: flex-end;">
+              ${tags.map((tag) => `<span style="
+                color: ${palette.textSecondary};
+                font-size: 14px;
+                font-weight: 500;
+                letter-spacing: 0.04em;
+                white-space: nowrap;
+              ">#${escapeHtml(tag)}</span>`).join('')}
+            </div>`
+          : '';
+
+        return `
+          <div style="
+            background-color: ${palette.bgCard};
+            border: 1px solid ${palette.border};
+            border-radius: 20px;
+            padding: 36px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-sizing: border-box;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+            min-height: 300px;
+          ">
+            <div>
+              <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 18px;">
+                <h3 style="
+                  font-family: 'Noto Serif TC', Georgia, serif;
+                  font-size: 28px;
+                  font-weight: 700;
+                  line-height: 1.35;
+                  margin: 0;
+                  color: ${palette.textPrimary};
+                  word-break: break-word;
+                ">${card.title ? escapeHtml(card.title) : `作品 ${numLabel}`}</h3>
+                <span style="
+                  font-family: 'Noto Serif TC', Georgia, serif;
+                  font-size: 22px;
+                  font-weight: 700;
+                  color: ${palette.border};
+                  line-height: 1.2;
+                  flex-shrink: 0;
+                ">${numLabel}</span>
+              </div>
+              <p style="
+                font-size: 21px;
+                line-height: 1.78;
+                margin: 0;
+                color: ${rawContent ? palette.textSecondary : palette.textMuted};
+                white-space: pre-wrap;
+                word-break: break-word;
+                display: -webkit-box;
+                -webkit-line-clamp: 4;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+              ">${rawContent ? escapeHtml(rawContent) : '（尚未填寫內容）'}</p>
+            </div>
+            <div style="
+              margin-top: 26px;
+              padding-top: 18px;
+              border-top: 1px solid ${palette.border};
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              gap: 12px;
+              font-size: 15px;
+              color: ${palette.textMuted};
+            ">
+              <span style="white-space: nowrap; letter-spacing: 0.04em;">${escapeHtml(metaText)}</span>
+              ${exportTagsMarkup}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // 若為單數篇數，於最後一格右側補上對稱的結語框（外框加深，並自動顯示下一年份）
+      const yearLabel = (state.siteYear || '2026').trim();
+      const parsedYear = parseInt(yearLabel, 10);
+      const nextYearLabel = !isNaN(parsedYear) ? String(parsedYear + 1) : yearLabel;
+      const fillerCardMarkup = state.cards.length % 2 === 1
+        ? `
+          <div style="
+            border: 2px dashed ${palette.borderDashed};
+            border-radius: 20px;
+            padding: 36px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            box-sizing: border-box;
+            min-height: 300px;
+          ">
+            <div style="
+              font-family: 'Noto Serif TC', Georgia, serif;
+              font-size: 26px;
+              font-weight: 700;
+              letter-spacing: 0.14em;
+              color: ${palette.textSecondary};
+              margin-bottom: 12px;
+            ">${escapeHtml(nextYearLabel)} · 未完待續</div>
+            <div style="
+              font-size: 16px;
+              line-height: 1.7;
+              color: ${palette.textMuted};
+              opacity: 0.9;
+            ">謝謝今年每一段誠實寫下的文字，<br/>期待下一年繼續創作。</div>
+          </div>
+        `
+        : '';
+
+      exportWrapper.innerHTML = `
+        <div style="
+          display: flex;
+          align-items: stretch;
+          gap: 28px;
+          width: 100%;
+          padding: 8px 0;
+          margin-bottom: 48px;
+          background: transparent;
+          border: none;
+          box-shadow: none;
+          box-sizing: border-box;
+        ">
+          <div style="
+            width: 10px;
+            border-radius: 9999px;
+            background-color: ${palette.accentBg};
+            flex-shrink: 0;
+          "></div>
+
+          <div style="
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 14px;
+            min-width: 0;
+          ">
+            <h1 style="
+              font-family: 'Noto Serif TC', Georgia, serif;
+              font-size: 68px;
+              font-weight: 700;
+              letter-spacing: 0.08em;
+              margin: 0;
+              line-height: 1.15;
+              color: ${palette.textPrimary};
+              word-break: break-word;
+            ">${escapeHtml(state.siteTitle || '年度寫作回顧')}</h1>
+
+            <div style="
+              font-size: 22px;
+              font-weight: 500;
+              line-height: 1.3;
+              color: ${palette.textSubtitle};
+              letter-spacing: 0.06em;
+            ">${escapeHtml(yearLabel)} 收錄 ${state.cards.length} 篇作品</div>
+          </div>
+        </div>
+
+        <div style="
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 30px;
+          align-items: stretch;
+        ">
+          ${cardsMarkup}
+          ${fillerCardMarkup}
+        </div>
+      `;
+
+      document.body.appendChild(exportWrapper);
+
+      try {
+        // 等待字體就緒以確保排版正確
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready;
+        }
+
+        const canvas = await html2canvas(exportWrapper, {
+          scale: 2,
+          backgroundColor: palette.bgPage,
+          useCORS: true,
+          logging: false,
+          width: 1200,
+          windowWidth: 1200
+        });
+
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
+        const link = document.createElement('a');
+        link.download = '年度寫作回顧.jpg';
+        link.href = dataUrl;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        showToast('已匯出「年度寫作回顧.jpg」');
+      } catch (err) {
+        console.error('匯出圖片失敗：', err);
+        showToast('匯出失敗，請稍後再試。');
+      } finally {
+        document.body.removeChild(exportWrapper);
+        btn.disabled = false;
+        btnText.textContent = originalText;
+      }
+    }
+
+    // 初始化應用程式
+    function init() {
+      loadState();
+      setTheme(state.theme);
+
+      const titleEl = document.getElementById('siteTitle');
+      const yearEl = document.getElementById('siteYear');
+
+      titleEl.textContent = state.siteTitle;
+      yearEl.textContent = state.siteYear;
+
+      titleEl.addEventListener('input', () => {
+        state.siteTitle = titleEl.textContent;
+        saveState();
+      });
+      yearEl.addEventListener('input', () => {
+        state.siteYear = yearEl.textContent;
+        saveState();
+      });
+
+      document.getElementById('cardContentInput').addEventListener('input', updateCharCount);
+
+      document.getElementById('editorModal').addEventListener('click', (e) => {
+        if (e.target.id === 'editorModal') closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && editingCardId) closeModal();
+      });
+
+      renderGrid();
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+
+</body></html>
