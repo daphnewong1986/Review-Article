@@ -364,21 +364,13 @@
         </div>
 
         <div class="flex items-center text-sm sm:text-base font-medium tracking-wide leading-none pl-1" style="color: var(--text-subtitle);">
-          <span class="group/year inline-flex items-center">
-            <span
-              id="siteYear"
-              contenteditable="true"
-              spellcheck="false"
-              title="點擊即可修改年份"
-              class="editable-header font-medium px-0.5 -ml-0.5"
-            >2026</span>
-            <span class="opacity-0 group-hover/year:opacity-100 transition-opacity ml-0.5 rounded-lg shrink-0 pointer-events-none" style="color: var(--text-muted);" aria-hidden="true">
-              <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"></path>
-              </svg>
-            </span>
-          </span>
-          <span id="headerCount" class="ml-1.5 font-medium">收錄 6 篇作品</span>
+          <span
+            id="siteYear"
+            contenteditable="true"
+            spellcheck="false"
+            title="點擊即可修改年份"
+            class="editable-header font-medium"
+          >2026</span><span id="headerCount" class="font-medium">收錄 6 篇作品</span>
           <span id="saveStatus" class="text-xs font-normal ml-3 transition-opacity duration-300 opacity-0" style="color: var(--text-muted);">已儲存</span>
         </div>
       </div>
@@ -1037,7 +1029,7 @@
               line-height: 1.3;
               color: ${palette.textSubtitle};
               letter-spacing: 0.06em;
-            ">${escapeHtml(yearLabel)} 收錄 ${state.cards.length} 篇作品</div>
+            ">${escapeHtml(yearLabel)}收錄 ${state.cards.length} 篇作品</div>
           </div>
         </div>
 
